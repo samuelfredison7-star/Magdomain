@@ -176,38 +176,38 @@ with tab3:
     st.subheader("Validação Cruzada: Modelo Teórico vs. Bancada")
     if "last_sim" not in st.session_state or "last_exp" not in st.session_state:
         st.info("Rode uma **Simulação 3D** (Aba 1) e carregue um **CSV Experimental** (Aba 2) para sobrepor os resultados aqui.")
-       else:
-        _, ana_s = st.session_state["last_sim"]
-        ana_e = st.session_state["last_exp"]
+              else:
+            _, ana_s = st.session_state["last_sim"]
+            ana_e = st.session_state["last_exp"]
 
-        fig_cmp, ax_c = plt.subplots(figsize=(10, 4.5))
-        if "x" in ana_s:
-            ax_c.errorbar(ana_s["x"], ana_s["y"], yerr=ana_s["s"], fmt="s--", color="#16324f", label="Simulação 3D (±1σ)")
-        if "x" in ana_e:
-            ax_c.errorbar(ana_e["x"], ana_e["y"], yerr=ana_e["s"], fmt="o-", color="#c0392b", label="Experimento Real (±1σ)")
-        ax_c.set_xlabel("Distância à fonte (cm)")
-        ax_c.set_ylabel("|ΔB| (mT)")
-        ax_c.set_title("Sobreposição: Atenuação Simulada vs. Medida")
-        ax_c.grid(True, alpha=0.3)
-        ax_c.legend()
-        st.pyplot(fig_cmp)
-        plt.close(fig_cmp)
-        # Tabela comparativa
-        rows_cmp = []
-        for ds, ys, ns in zip(ana_s["dists"], [m["dB"] for m in ana_s["metrics"]], ana_s["names"]):
-            idx_near = int(np.argmin(np.abs(ana_e["dists"] - ds)))
-            de = ana_e["dists"][idx_near]
-            ye = ana_e["metrics"][idx_near]["dB"]
-            err_rel = 100 * (abs(ys) - abs(ye)) / (abs(ye) + 1e-12)
-            rows_cmp.append({
-                "Sensor Sim.": ns,
-                "Dist. Sim (cm)": ds,
-                "|ΔB| Simulado (mT)": round(abs(ys), 3),
-                "Dist. Exp (cm)": de,
-                "|ΔB| Real (mT)": round(abs(ye), 3),
-                "Desvio Relativo (%)": f"{err_rel:+.1f}%"
-            })
-        st.dataframe(pd.DataFrame(rows_cmp), use_container_width=True)
+            fig_cmp, ax_c = plt.subplots(figsize=(10, 4.5))
+            if "x" in ana_s:
+                ax_c.errorbar(ana_s["x"], ana_s["y"], yerr=ana_s["s"], fmt="s--", color="#16324f", label="Simulação 3D (±1σ)")
+            if "x" in ana_e:
+                ax_c.errorbar(ana_e["x"], ana_e["y"], yerr=ana_e["s"], fmt="o-", color="#c0392b", label="Experimento Real (±1σ)")
+            ax_c.set_xlabel("Distância à fonte (cm)")
+            ax_c.set_ylabel("|ΔB| (mT)")
+            ax_c.set_title("Sobreposição: Atenuação Simulada vs. Medida")
+            ax_c.grid(True, alpha=0.3)
+            ax_c.legend()
+            st.pyplot(fig_cmp)
+            plt.close(fig_cmp)
+            # Tabela comparativa
+            rows_cmp = []
+            for ds, ys, ns in zip(ana_s["dists"], [m["dB"] for m in ana_s["metrics"]], ana_s["names"]):
+                idx_near = int(np.argmin(np.abs(ana_e["dists"] - ds)))
+                de = ana_e["dists"][idx_near]
+                ye = ana_e["metrics"][idx_near]["dB"]
+                err_rel = 100 * (abs(ys) - abs(ye)) / (abs(ye) + 1e-12)
+                rows_cmp.append({
+                    "Sensor Sim.": ns,
+                    "Dist. Sim (cm)": ds,
+                    "|ΔB| Simulado (mT)": round(abs(ys), 3),
+                    "Dist. Exp (cm)": de,
+                    "|ΔB| Real (mT)": round(abs(ye), 3),
+                    "Desvio Relativo (%)": f"{err_rel:+.1f}%"
+                })
+            st.dataframe(pd.DataFrame(rows_cmp), use_container_width=True) 
 # ==============================================================================
 # ABA 4: CATÁLOGO DE MATERIAIS
 # ==============================================================================
