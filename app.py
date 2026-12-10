@@ -181,7 +181,7 @@ with tab3:
         ana_e = st.session_state["last_exp"]
 
         fig_cmp, ax_c = plt.subplots(figsize=(10, 4.5))
-if "x" in ana_s:
+        if "x" in ana_s:
     ax_c.errorbar(ana_s["x"], ana_s["y"], yerr=ana_s["s"], fmt="s--", color="#16324f", label="Simulação 3D (±1σ)")
 if "x" in ana_e:
     ax_c.errorbar(ana_e["x"], ana_e["y"], yerr=ana_e["s"], fmt="o-", color="#c0392b", label="Experimento Real (±1σ)")
