@@ -810,12 +810,13 @@ def _derived_lines(ana):
 
 def dashboard(ana, path=None, res=None, show=False, title=""):
     import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
-                         "axes.edgecolor": "#8a96a3", "axes.titleweight": "bold", "axes.titlesize": 10})
-    fig = plt.figure(figsize=(16, 10.5), facecolor="white")
-    gs = fig.add_gridspec(3, 2, width_ratios=[1, 1.15], height_ratios=[1, 1, 0.95], hspace=0.40,
-                          wspace=0.14, left=0.045, right=0.985, top=0.925, bottom=0.03)
-    fig.suptitle(title or "MagDomain", fontsize=14, fontweight="bold", color=C_MAIN)
+    plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#8a96a3", "axes.titleweight": "bold", "axes.titlesize": 9.5})
+    fig = plt.figure(figsize=(18, 12), facecolor="white")
+    gs = fig.add_gridspec(3, 2, width_ratios=[1, 1.25], height_ratios=[1, 1, 1.05], hspace=0.52,
+                          wspace=0.22, left=0.05, right=0.98, top=0.90, bottom=0.04)
+    fig.suptitle(title or "MagDomain", fontsize=13, fontweight="bold", color=C_MAIN, y=0.97)
+
 
     if res is not None:
         ax3 = fig.add_subplot(gs[0:2, 0], projection="3d")
