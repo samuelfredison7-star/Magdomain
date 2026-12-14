@@ -278,10 +278,8 @@ class MagSolver:
     def __init__(self, cells, bid, h, bodies):
         self.N, self.V = len(cells), h ** 3
         self.G = dipole_kernel(cells, cells, True, h)
-        n3 = 3 * self.N
-        VG = LinearOperator((n3, n3), matvec=lambda x: self.V * (self.G @ x), dtype=float)
-        lam = float(eigsh(VG, k=1, which="LA", return_eigenvectors=False)[0])
-        self.shift = max(0.0, lam - 1.0 / 3.0) + 0.005
+        lam = float(np.max(np.sum(np.abs(self.V * self.G), axis=1)))
+        self.shift = max(0.0, min(lam, 0.7) - 1.0 / 3.0) + 0.005
         self.chi0 = np.array([bodies[b].chi0 for b in bid])
         self.Ms = np.array([bodies[b].Ms for b in bid])
         self.chi = self.chi0.copy()
@@ -382,7 +380,7 @@ def simulate(cfg, log=print):
     m_vec = mg["moment_Am2"] * np.array(mg["direction"], float) / np.linalg.norm(mg["direction"])
     p0, p1 = np.array(mg["start_cm"], float) * CM, np.array(mg["end_cm"], float) * CM
 
-    K = sim["n_positions"]
+    K = min(sim["n_positions"], 12)
     s_k = (1 - np.cos(np.pi * np.linspace(0, 1, K))) / 2
     nb, ns = len(bodies), len(spos)
     B_src, B_ind = np.zeros((K, ns)), np.zeros((K, nb, ns))
