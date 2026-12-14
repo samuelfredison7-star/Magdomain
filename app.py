@@ -98,7 +98,8 @@ with tab1:
             res_local = md.simulate(cfg_local, log=logs_local.append)
             ana_local = md.analyze(res_local["t"], res_local["meas"], res_local["dist_cm"], res_local["names"], n_boot=80)
             return res_local, ana_local, logs_local
-
+            res_local.pop("bodies", None)
+       
         if run_sim:
             cfg = md.default_cfg()
             cfg["bodies"] = [{"name": "corpo_1", "shape": shape_dict, "material": mat_name}]
