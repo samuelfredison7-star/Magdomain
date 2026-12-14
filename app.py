@@ -91,7 +91,7 @@ with tab1:
         run_sim = st.button("▶ Rodar Simulação 3D", type="primary", use_container_width=True)
 
     with col_res:
-        @st.cache_data(show_spinner=False)
+        @st.cache_resource(show_spinner=False)
         def _executar_simulacao_cache(cfg_json):
             cfg_local = json.loads(cfg_json)
             logs_local = []
