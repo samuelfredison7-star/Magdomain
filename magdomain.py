@@ -269,9 +269,9 @@ def dipole_H(m, p, X):
 
 def _cg(A, b, x0, M):
     try:
-        return cg(A, b, x0=x0, M=M, rtol=1e-6, maxiter=600)
+        return cg(A, b, x0=x0, M=M, rtol=1e-4, maxiter=150)
     except TypeError:
-        return cg(A, b, x0=x0, M=M, tol=1e-6, maxiter=600)
+        return cg(A, b, x0=x0, M=M, tol=1e-4, maxiter=150)
 
 
 class MagSolver:
@@ -289,7 +289,7 @@ class MagSolver:
         self.max_iter_used = 0
         self.warn_unconverged = 0
 
-    def solve(self, H0, max_iter=30, tol=2e-3):
+    def solve(self, H0, max_iter=8, tol=5e-3):
         N, V, G, c = self.N, self.V, self.G, 1.0 / 3.0 + self.shift
         for it in range(max_iter):
             d3 = np.repeat(1.0 / self.chi + c, 3)
@@ -328,8 +328,8 @@ def default_cfg():
                    "t_start": 0.3, "t_move": 1.2},
         "sensors": [{"name": f"S{i+1}", "pos_cm": [x, 0, 0], "axis": list((1, 0, 0))}
                     for i, x in enumerate([5, 15, 25, 35])],
-        "sim": {"duration": 3.0, "fs": 500, "max_cells": 1000,
-                "n_positions": 36, "seed": 1},
+        "sim": {"duration": 3.0, "fs": 100, "max_cells": 1000,
+                "n_positions": 12, "seed": 1},
         "noise": {"gain_sigma": 0.02, "offset_sigma_mT": 0.05, "white_rms_mT": 0.03,
                   "flicker_rms_mT": 0.02, "drift_mT_per_sqrt_s": 0.01,
                   "adc_bits": 12, "adc_range_mT": 20.0},
