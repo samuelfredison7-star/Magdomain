@@ -90,7 +90,7 @@ with tab1:
 
         run_sim = st.button("▶ Rodar Simulação 3D", type="primary", use_container_width=True)
 
-       with col_res:
+    with col_res:
         @st.cache_data(show_spinner=False)
         def _executar_simulacao_cache(cfg_json):
             cfg_local = json.loads(cfg_json)
@@ -109,11 +109,11 @@ with tab1:
             for _, row in sens_df.iterrows():
                 if pd.isna(row["Nome"]) or pd.isna(row["X (cm)"]):
                     continue
-                ax_map = {"x":, "y":, "z":}
+                ax_map = {"x": list((1, 0, 0)), "y": list((0, 1, 0)), "z": list((0, 0, 1))}
                 sensors_list.append({
                     "name": str(row["Nome"]),
                     "pos_cm": [float(row["X (cm)"]), float(row["Y (cm)"]), float(row["Z (cm)"])],
-                    "axis": ax_map.get(str(row["Eixo"]).lower(), [1, 0, 0])
+                    "axis": ax_map.get(str(row["Eixo"]).lower(), list((1, 0, 0)))
                 })
             cfg["sensors"] = sensors_list
             cfg["sim"].update({"duration": dur, "fs": int(fs), "max_cells": int(max_cells), "n_positions": 12})
