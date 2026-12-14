@@ -90,7 +90,15 @@ with tab1:
 
         run_sim = st.button("▶ Rodar Simulação 3D", type="primary", use_container_width=True)
 
-    with col_res:
+       with col_res:
+        @st.cache_data(show_spinner=False)
+        def _executar_simulacao_cache(cfg_json):
+            cfg_local = json.loads(cfg_json)
+            logs_local = []
+            res_local = md.simulate(cfg_local, log=logs_local.append)
+            ana_local = md.analyze(res_local["t"], res_local["meas"], res_local["dist_cm"], res_local["names"], n_boot=80)
+            return res_local, ana_local, logs_local
+
         if run_sim:
             cfg = md.default_cfg()
             cfg["bodies"] = [{"name": "corpo_1", "shape": shape_dict, "material": mat_name}]
@@ -99,20 +107,20 @@ with tab1:
                              "t_start": t_start, "t_move": t_move}
             sensors_list = []
             for _, row in sens_df.iterrows():
-                ax_map = {"x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}
+                if pd.isna(row["Nome"]) or pd.isna(row["X (cm)"]):
+                    continue
+                ax_map = {"x":, "y":, "z":}
                 sensors_list.append({
                     "name": str(row["Nome"]),
                     "pos_cm": [float(row["X (cm)"]), float(row["Y (cm)"]), float(row["Z (cm)"])],
                     "axis": ax_map.get(str(row["Eixo"]).lower(), [1, 0, 0])
                 })
             cfg["sensors"] = sensors_list
-            cfg["sim"].update({"duration": dur, "fs": int(fs), "max_cells": int(max_cells)})
+            cfg["sim"].update({"duration": dur, "fs": int(fs), "max_cells": int(max_cells), "n_positions": 12})
             cfg["noise"]["white_rms_mT"] = white_rms
 
-            logs = []
             with st.spinner("Calculando acoplamento dipolar 3D..."):
-                res = md.simulate(cfg, log=logs.append)
-                ana = md.analyze(res["t"], res["meas"], res["dist_cm"], res["names"])
+                res, ana, logs = _executar_simulacao_cache(json.dumps(cfg, sort_keys=True))
                 st.session_state["last_sim"] = (res, ana)
 
             fig = md.dashboard(ana, None, res, show=False, title="MagDomain — Simulação 3D")
@@ -136,6 +144,7 @@ with tab1:
             plt.close(fig)
         else:
             st.info("Configure os parâmetros à esquerda e clique em **Rodar Simulação 3D**.")
+
 
 # ==============================================================================
 # ABA 2: VALIDAÇÃO EXPERIMENTAL (CSV)
